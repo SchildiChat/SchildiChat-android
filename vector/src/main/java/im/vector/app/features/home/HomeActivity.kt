@@ -446,7 +446,7 @@ class HomeActivity :
                 // Android 15 is very strict with background sync service usage and likes to shoot us when we take too long, making the app crash.
                 // Complain first time when starting the app after initial sync is done
                 if (status !is SyncRequestState.InitialSyncRequestState) {
-                    if (!hasComplainedAboutBackgroundSync && Build.VERSION.SDK_INT >= 35 && buildMeta.flavorDescription == "FDroid" && vectorPreferences.isBackgroundSyncEnabled()) {
+                    if (!hasComplainedAboutBackgroundSync && Build.VERSION.SDK_INT >= 35 && buildMeta.flavorDescription == "FDroid" && vectorPreferences.isBackgroundSyncEnabled() && !vectorPreferences.didDismissUnifiedPushPrompt()) {
                         hasComplainedAboutBackgroundSync = true
                         promptNeedsPushEvent()
                     }
@@ -594,11 +594,14 @@ class HomeActivity :
                 ).apply {
                     colorInt = ThemeUtils.getColor(this@HomeActivity, com.google.android.material.R.attr.colorPrimary)
                     contentAction = Runnable {
+                        vectorPreferences.setDidDismissUnifiedPushPrompt()
                         (weakCurrentActivity?.get() as? VectorBaseActivity<*>)?.let {
                             it.navigator.openSettings(it, VectorSettingsActivity.EXTRA_DIRECT_ACCESS_NOTIFICATIONS)
                         }
                     }
-                    dismissedAction = Runnable {}
+                    dismissedAction = Runnable {
+                        vectorPreferences.setDidDismissUnifiedPushPrompt()
+                    }
                 }
         )
     }

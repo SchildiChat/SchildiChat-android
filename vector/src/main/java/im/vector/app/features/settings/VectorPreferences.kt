@@ -252,6 +252,7 @@ class VectorPreferences @Inject constructor(
         private const val SETTINGS_SPACE_BACK_NAVIGATION = "SETTINGS_SPACE_BACK_NAVIGATION"
         const val SETTINGS_FOLLOW_SYSTEM_LOCALE = "SETTINGS_FOLLOW_SYSTEM_LOCALE"
         const val SETTINGS_FORCE_ALLOW_BACKGROUND_SYNC = "SETTINGS_FORCE_ALLOW_BACKGROUND_SYNC"
+        private const val DID_DISMISS_UNIFIED_PUSH_PROMPT = "DID_DISMISS_UNIFIED_PUSH_PROMPT"
         const val SETTINGS_ROOM_SORT_ORDER_NULL = "SETTINGS_ROOM_SORT_ORDER_NULL"
         const val SETTINGS_ROOM_SORT_ORDER_NON_NULL = "SETTINGS_ROOM_SORT_ORDER_NON_NULL"
         private const val SETTINGS_ENABLE_MEMBER_NAME_CLICK = "SETTINGS_ENABLE_MEMBER_NAME_CLICK"
@@ -1373,6 +1374,16 @@ class VectorPreferences @Inject constructor(
     // SC addition
     fun forceAllowBackgroundSync(): Boolean {
         return defaultPrefs.getBoolean(SETTINGS_FORCE_ALLOW_BACKGROUND_SYNC, false)
+    }
+
+    // SC addition
+    fun didDismissUnifiedPushPrompt(): Boolean {
+        return defaultPrefs.getBoolean(DID_DISMISS_UNIFIED_PUSH_PROMPT, false)
+    }
+    fun setDidDismissUnifiedPushPrompt() {
+        defaultPrefs.edit {
+            putBoolean(DID_DISMISS_UNIFIED_PUSH_PROMPT, true)
+        }
     }
 
     fun setFdroidSyncBackgroundMode(mode: BackgroundSyncMode) {
