@@ -39,7 +39,7 @@ ext.versionMinor = 6
 // is the value for the next regular release.
 ext.versionPatch = 68
 
-ext.scVersion = 93
+ext.scVersion = 94
 
 static def getGitTimestamp() {
     def cmd = 'git show -s --format=%ct'
@@ -154,8 +154,8 @@ android {
         renderscriptTargetApi 24
         renderscriptSupportModeEnabled true
 
-        versionCode 40101430
-        versionName "1.6.66.sc93"
+        versionCode 40101440
+        versionName "1.6.68.sc94"
 
         // Generate a random app task affinity
         manifestPlaceholders = [appTaskAffinitySuffix: "H_${gitRevision()}"]
@@ -322,14 +322,14 @@ android {
             }
 
             dimension "store"
-            versionName "1.6.66.sc93"
+            versionName "1.6.68.sc94"
             buildConfigField "String", "SHORT_FLAVOR_DESCRIPTION", "\"G\""
             buildConfigField "String", "FLAVOR_DESCRIPTION", "\"GooglePlay\""
         }
 
         fdroid {
             dimension "store"
-            versionName "1.6.66.sc93"
+            versionName "1.6.68.sc94"
             buildConfigField "String", "SHORT_FLAVOR_DESCRIPTION", "\"F\""
             buildConfigField "String", "FLAVOR_DESCRIPTION", "\"FDroid\""
             isDefault = true
